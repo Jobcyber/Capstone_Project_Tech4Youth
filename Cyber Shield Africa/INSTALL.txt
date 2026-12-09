@@ -1,0 +1,79 @@
+OASIS FILE MANAGER — INSTALLATION GUIDE
+Tech4Youth Mini Project | TEAM B
+========================================
+
+QUICK INSTALL (XAMPP)
+----------------------
+1. Install XAMPP for Windows from: https://www.apachefriends.org
+2. Launch XAMPP Control Panel and START Apache
+3. Copy the 'Oasis Filemanager' folder into:
+      C:\xampp\htdocs\
+4. Open your browser and visit:
+      http://localhost/Oasis%20Filemanager/tinyfilemanager.php
+5. Log in with your credentials (ask your administrator)
+
+FILE MANAGER URLS
+-----------------
+  File Manager :  http://localhost/Oasis%20Filemanager/tinyfilemanager.php
+  Admin Panel  :  http://localhost/Oasis%20Filemanager/dashboard.php
+
+USER ACCOUNTS
+-------------
+  Username : admin   (Full access + Security Dashboard)
+  Username : user    (Read-only: browse and download only)
+
+  ** PASSWORDS ARE NOT SHOWN HERE FOR SECURITY REASONS **
+  Passwords are stored as bcrypt hashes in config.php.
+  To change a password, generate a new hash:
+
+      php -r "echo password_hash('yournewpassword', PASSWORD_DEFAULT);"
+
+  Then update the matching line in config.php:
+      $auth_users = array(
+          'admin' => '<paste your new hash here>',
+          ...
+      );
+
+SECURITY DASHBOARD (Admin Only)
+--------------------------------
+  After logging in as admin, go to:
+      http://localhost/Oasis%20Filemanager/dashboard.php
+
+  The dashboard shows:
+    - Live disk and storage statistics
+    - Number of files and folders in the web root
+    - Security feature status (all active/inactive)
+    - Colour-coded activity audit log (last 50 entries)
+    - Active session info (username + IP address)
+
+SECURITY FEATURES
+-----------------
+  [✓] Passwords are bcrypt hashed (never stored in plain text)
+  [✓] CSRF token protection on all forms
+  [✓] Brute-force login lockout (5 attempts = 5 min lockout)
+  [✓] Upload extension whitelist (no .php/.exe/.sh uploads)
+  [✓] Activity audit log saved to logs/activity.log
+  [✓] HTTP security headers (X-Frame-Options, CSP, etc.)
+  [✓] IP restriction (localhost only by default)
+  [✓] Error reporting disabled (no server info leakage)
+  [✓] Role-based access (Admin vs Read-Only User)
+
+DARK / LIGHT MODE
+-----------------
+  Click the moon icon (🌙) in the top-right corner of the
+  login page, or the navbar button in the main app, to switch
+  between dark and light themes. Your preference is saved
+  automatically in your browser.
+
+TROUBLESHOOTING
+---------------
+  Blank page?       → Make sure Apache is running in XAMPP
+  Can't upload?     → Ensure the htdocs folder has write permissions
+  Locked out?       → Wait 5 minutes, then try again
+  Log not saving?   → Check PHP can write to the 'logs/' directory
+  Dashboard error?  → Must be logged in as 'admin' (not 'user')
+
+========================================
+Built for Tech4Youth Programme, 2026
+TEAM B — Oasis File Manager
+========================================
