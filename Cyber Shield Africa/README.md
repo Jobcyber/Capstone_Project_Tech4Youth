@@ -118,4 +118,4 @@ This project was built to showcase the following cybersecurity principles:
 
 Based on [Tiny File Manager](https://tinyfilemanager.github.io) (MIT License).
 
-Upgraded and customised by BATCH B for the Tech4Youth Mini Project, 2026.
+Upgraded and customised by Team B for the Tech4Youth Mini Project, 2026.
